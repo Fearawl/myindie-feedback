@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111126">
+  <title>Предложения для MyIndie — Fearawl</title>
+  <meta name="description" content="Заметки Fearawl о том, как сделать MyIndie удобнее. Комментарии, скриншоты и примеры решений.">
+  <link rel="icon" href="bubble.svg">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #0c0d23; color: #faf8ff; font-family: "Segoe UI", Arial, sans-serif }
+    .cover { min-height: 100vh; min-height: 100svh; position: relative; isolation: isolate; display: flex; flex-direction: column;
+      background: radial-gradient(ellipse 85% 70% at 50% 100%, #bf72a4, transparent 78%), linear-gradient(#0e0e22, #201d4a 55%, #5d529d) }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated }
+    header { width: min(1120px, 88%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+      padding: clamp(22px, 5vh, 48px) 0; font-size: 19px; font-weight: 650; letter-spacing: -.03em }
+    .byline, .status { display: flex; align-items: center; gap: 10px }
+    .status { font-size: 14px; letter-spacing: .01em; font-weight: 500; color: #d7d4ee }
+    .status::before { content: ""; width: 8px; height: 8px; background: #85f6d1; box-shadow: 0 0 13px #66ecc989; border-radius: 50% }
+    main { margin: auto; width: 94%; text-align: center; padding: 4vh 0 max(27vh, 115px) }
+    h1 { margin: 0; font-size: clamp(2rem, min(10.95vw, 11.6vh), 106px); letter-spacing: -.055em; line-height: 1.03; font-weight: 750 }
+    span { color: #85f6d1 }
+    p { margin: clamp(20px, 4vh, 36px) auto 0; font-size: clamp(16px, 1.65vw, 21px); color: #d3cee9; line-height: 1.55; text-wrap: balance; width: min(94%, 29em) }
+    @media (max-width: 600px) {
+      header { font-size: 17px }
+      .status { font-size: 13px }
+      main { padding-bottom: 30vh }
+      p { max-width: 22em }
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <div class="byline"><img src="bubble.svg" width="32" height="32" alt="">Fearawl</div>
+      <div class="status">В работе</div>
+    </header>
+    <main>
+      <h1>Предложения<br>для <span>MyIndie</span></h1>
+      <p>Собираю идеи, как сделать MyIndie удобнее. Скоро здесь появятся первые заметки со скриншотами и примерами.</p>
+    </main>
+  </div>
+  <script src="landscape.js"></script>
+</body>
+</html>
