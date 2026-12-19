@@ -3,45 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111126">
+  <meta name="theme-color" content="#0c0d23">
   <title>Предложения для MyIndie — Fearawl</title>
-  <meta name="description" content="Заметки Fearawl о том, как сделать MyIndie удобнее. Комментарии, скриншоты и примеры решений.">
+  <meta name="description" content="Предложения для MyIndie от Fearawl. Джемы и работа сайта.">
   <link rel="icon" href="bubble.svg">
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #0c0d23; color: #faf8ff; font-family: "Segoe UI", Arial, sans-serif }
-    .cover { min-height: 100vh; min-height: 100svh; position: relative; isolation: isolate; display: flex; flex-direction: column;
-      background: radial-gradient(ellipse 85% 70% at 50% 100%, #bf72a4, transparent 78%), linear-gradient(#0e0e22, #201d4a 55%, #5d529d) }
-    canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated }
-    header { width: min(1120px, 88%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
-      padding: clamp(22px, 5vh, 48px) 0; font-size: 19px; font-weight: 650; letter-spacing: -.03em }
-    .byline, .status { display: flex; align-items: center; gap: 10px }
-    .status { font-size: 14px; letter-spacing: .01em; font-weight: 500; color: #d7d4ee }
-    .status::before { content: ""; width: 8px; height: 8px; background: #85f6d1; box-shadow: 0 0 13px #66ecc989; border-radius: 50% }
-    main { margin: auto; width: 94%; text-align: center; padding: 4vh 0 max(27vh, 115px) }
-    h1 { margin: 0; font-size: clamp(2rem, min(10.95vw, 11.6vh), 106px); letter-spacing: -.055em; line-height: 1.03; font-weight: 750 }
-    span { color: #85f6d1 }
-    p { margin: clamp(20px, 4vh, 36px) auto 0; font-size: clamp(16px, 1.65vw, 21px); color: #d3cee9; line-height: 1.55; text-wrap: balance; width: min(94%, 29em) }
-    @media (max-width: 600px) {
-      header { font-size: 17px }
-      .status { font-size: 13px }
-      main { padding-bottom: 30vh }
-      p { max-width: 22em }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="feedback.js"></script>
 </head>
-<body>
-  <div class="cover">
+<body id="top">
+  <header>
     <canvas aria-hidden="true"></canvas>
-    <header>
-      <div class="byline"><img src="bubble.svg" width="32" height="32" alt="">Fearawl</div>
-      <div class="status">В работе</div>
-    </header>
+    <div class="byline wrap">
+      <strong><img src="bubble.svg" width="30" height="30" alt="">Fearawl</strong>
+    </div>
+    <div class="intro">
+      <h1>Предложения <span>для <em>MyIndie</em></span></h1>
+      <p><a href="#jams">Джемы</a>　·　<a href="#site">Работа сайта</a></p>
+    </div>
+  </header>
+  <div class="layout wrap">
+    <nav aria-label="Содержание">
+      <details open>
+        <summary>Содержание</summary>
+        <div class="index">
+          <a href="#jams">Джемы</a>
+          <a href="#builds">Билды</a>
+          <a href="#rotation">Карусель и галерея</a>
+          <a href="#ratings">Фильтры по оценкам</a>
+          <a href="#discover">Карма и количество оценок</a>
+          <a href="#judging">Экран судейства</a>
+          <a href="#awards">Места и номинации</a>
+          <a href="#results">Итоги по игре</a>
+          <a href="#site">Работа сайта</a>
+          <a href="#scroll">Средняя кнопка мыши</a>
+        </div>
+      </details>
+    </nav>
     <main>
-      <h1>Предложения<br>для <span>MyIndie</span></h1>
-      <p>Собираю идеи, как сделать MyIndie удобнее. Скоро здесь появятся первые заметки со скриншотами и примерами.</p>
+      <section id="jams">
+        <h2><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="#ffcf83" fill-rule="evenodd" d="M4 1h12v2h4v5h-2v2h-3v1h-2v2h-2v3h4v2H5v-2h4v-3H7v-2H5v-1H2V8H0V3h4zm0 4H2v3h2zm12 0v3h2V5z"/><path fill="#fff3c9" d="M6 3h2v5H6z"/></svg>Джемы</h2>
+        <article id="builds" aria-label="Джемы, пункт 1">
+          <a class="number" href="#builds" aria-label="Ссылка на пункт 1">01</a>
+          <p>Не могу проверить, но мне кажется во время судейства была возможность скачать со страницы судейства какой-то конкретный билд (если их несколько). Вместо самого последнего. Если это так, есть риск скачать не ту версию и делать оценку по неактуальному билду. В то же время на странице проекта всегда доступен только один билд, самый последний.</p>
+          <p class="idea"><strong>Предложение 1:</strong> Если подтвердится возможность скачать разные билды со страницы судейства, оставить только один.</p>
+          <p class="idea"><strong>Предложение 2:</strong> После завершения разработки оставить возможность разработчику выбирать "главный" билд для скачивания и билд для веб-версии. Без возможности изменять файлы. Чтобы оставалась возможность изменять порядок билдов, загруженных в рамках периода разработки.</p>
+        </article>
+        <article id="rotation" aria-label="Джемы, пункт 2">
+          <a class="number" href="#rotation" aria-label="Ссылка на пункт 2">02</a>
+          <p><strong>Информацию нужно подтвердить.</strong> Есть ощущение что порядок игр для карусели и в галерее игр джема ВСЕГДА один и тот же. В этом случае пропадает какое-то разнообразие и создается ощущение что в карусель попадают самые популярные игры, что не так. Скорее всего считается либо время загрузки, либо ещё какой-то фактор. Всё это немного удешевляет ощущение от механики сайта.</p>
+          <p class="idea"><strong>Предложение:</strong> Размещать игры в карусели, а также в галерее игр джема при сортировке по умолчанию так, чтобы они при каждом обновлении были случайны. Таким образом есть шанс увидеть разные игры и скорее всего увеличится конверсия клика. Смотреть на одни и те же игры в карусели - скучно.</p>
+          <figure>
+            <a href="images/carousel.png"><img src="images/carousel.png" width="1511" height="595" loading="lazy" alt="В карусели слева направо идут No Time To Fish, ITAMAE, Pack Fish и Cut The Bill"></a>
+            <figcaption>(скрин 2)</figcaption>
+          </figure>
+          <figure>
+            <a href="images/newest.png"><img src="images/newest.png" width="1379" height="920" loading="lazy" alt="В галерее выбрано «Сначала новые». Четвёртая игра, Cut The Bill, переходит на вторую строку"></a>
+            <figcaption>(скрин 3)</figcaption>
+          </figure>
+        </article>
+        <article id="ratings" aria-label="Джемы, пункт 3">
+          <a class="number" href="#ratings" aria-label="Ссылка на пункт 3">03</a>
+          <p>Фильтры в галерее игр джема "Сначала с высокими оценками" и "Сначала с низкими оценками" не работают, пока идет этап судейства. Переключаться между ними возможно, но показывается то же самое, что на фильтре "Самые новые".</p>
+          <p class="idea"><strong>Предложение:</strong> Сделать данные фильтры недоступными на этапе судейства.</p>
+          <figure>
+            <a href="images/highest.png"><img src="images/highest.png" width="1401" height="829" loading="lazy" alt="Выбрано «Сначала с высокими оценками». Первый ряд — No Time To Fish, ITAMAE и Pack Fish"></a>
+            <figcaption>(скрин 4)</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lowest.png"><img src="images/lowest.png" width="1415" height="834" loading="lazy" alt="Выбрано «Сначала с низкими оценками». Первые шесть игр стоят на прежних местах"></a>
+            <figcaption>(скрин 5)</figcaption>
+          </figure>
+        </article>
+        <article id="discover" aria-label="Джемы, пункт 4">
+          <a class="number" href="#discover" aria-label="Ссылка на пункт 4">04</a>
+          <p class="idea"><strong>Предложение</strong> - добавить в галерею игр джема два фильтра: "С наивысшей кармой" (разработчик оставил больше всего оценок другим играм), "С наибольшим количеством оценок" и "С наименьшим количеством оценок". А также сделать фильтр "Случайно" по умолчанию.</p>
+        </article>
+        <article id="judging" aria-label="Джемы, пункт 5">
+          <a class="number" href="#judging" aria-label="Ссылка на пункт 5">05</a>
+          <p><strong>Экран судейства.</strong> Сейчас оно уже завершено для участников и нет возможности проверить и сделать скрины. Но там бы тоже не помешал фильтр "С наименьшим количеством оценок". И, кажется, там не было возможности сортировки игр по платформе. Я во время судейства выбирал в приоритет веб билды, может это не круто, но зато удобно))</p>
+        </article>
+        <article id="awards" aria-label="Джемы, пункт 6">
+          <a class="number" href="#awards" aria-label="Ссылка на пункт 6">06</a>
+          <p>Для шоу и для мотивации мне кажется будет круто объявлять не только победителей, но и 2-3 места.</p>
+          <p>Не обязательно им призы какие-то выдавать (хотя тоже было бы круто, попилить бюджет на большее кол-во мест).</p>
+          <p>И каждый раздел оценки оформлять как "номинацию". Иногда есть критерии оценки, а номинаций по ним нет - это немного скучно. А когда каждый критерий = номинация, это халявный контент и повод себя похвалить (как разработчика).</p>
+        </article>
+        <article id="results" aria-label="Джемы, пункт 7">
+          <a class="number" href="#results" aria-label="Ссылка на пункт 7">07</a>
+          <p>В Itch очень круто реализована механика подведения итогов по конкретной игре. У них это оформлено в виде профиля игры на странице джема (пример: <a href="https://itch.io/jam/fam-jam-5/rate/1894792">https://itch.io/jam/fam-jam-5/rate/1894792</a>). У MyIndie структура сайта совсем другая, но тоже можно подумать как добавить.</p>
+          <p>Могу сказать честно как разраб - эта табличка прям душу греет, особенно когда занимаешь первые места. Ну или если игр 200 на джеме, даже в десятку попасть уже клёво и повод гордиться + повод поделиться статистикой, что можно использовать как возможность рекламы платформы (разместить лого прям в табличке или сделать возможность скопировать таблицу как html кусок с ссылкой на ресурс).</p>
+          <figure>
+            <a href="images/fam-jam.png"><img src="images/fam-jam.png" width="1288" height="870" loading="lazy" alt="Таблица This Is the Bastard на itch.io с баллами и местами по каждому критерию. Всего на джеме 23 проекта"></a>
+            <figcaption>(скрин 6)</figcaption>
+          </figure>
+        </article>
+      </section>
+      <section id="site">
+        <h2><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="#85f6d1" d="M3 1h2v2h2v2h2v2h2v2h2v2h2v2h-5v2h2v3h-2v-2H8v-2H6v2H4v2H3z"/></svg>Работа сайта</h2>
+        <article id="scroll" aria-label="Работа сайта, пункт 1">
+          <a class="number" href="#scroll" aria-label="Ссылка на пункт 1">01</a>
+          <p>Часто пользуюсь функционалом "зажал среднюю кнопку мыши - подвигал - страничка пролисталась вниз". При этом карточки на сайте оформлены как большие кнопки и если нажать на СКМ и двигать мышью, либо ничего не произойдет, либо карточка откроется на отдельной странице. Не знаю на сколько критично, судите сами, но я с этим сталкивался уже раз десять. Привыкаю потихоньку))</p>
+          <figure>
+            <a href="images/jam-cards.png"><img src="images/jam-cards.png" width="1902" height="926" loading="lazy" alt="Список геймджемов MyIndie. Две широкие карточки разделены узким промежутком"></a>
+            <figcaption>(скрин 1)</figcaption>
+          </figure>
+        </article>
+      </section>
+      <footer><a href="#top">Наверх ↑</a></footer>
     </main>
   </div>
-  <script src="landscape.js"></script>
+  <dialog aria-label="Просмотр скриншотов">
+    <div class="toolbar">
+      <button type="button" id="prev" aria-label="Предыдущий скриншот">←</button>
+      <span id="counter"></span>
+      <button type="button" id="next" aria-label="Следующий скриншот">→</button>
+      <a id="original" target="_blank" rel="noopener">Оригинал ↗</a>
+      <button type="button" id="close" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <div class="viewer"><img alt=""></div>
+    <p aria-live="polite"></p>
+  </dialog>
 </body>
 </html>
